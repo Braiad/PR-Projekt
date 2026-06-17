@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{98CBEF80-689B-8D86-8F46-FA5EFD080B21}|GenshinOptimizer.csproj|c:\\users\\kiyor\\downloads\\genshinoptimizer\\themes\\colors.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{98CBEF80-689B-8D86-8F46-FA5EFD080B21}|GenshinOptimizer.csproj|solutionrelative:themes\\colors.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98CBEF80-689B-8D86-8F46-FA5EFD080B21}|GenshinOptimizer.csproj|c:\\users\\kiyor\\downloads\\genshinoptimizer\\themes\\styles.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{98CBEF80-689B-8D86-8F46-FA5EFD080B21}|GenshinOptimizer.csproj|solutionrelative:themes\\styles.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98CBEF80-689B-8D86-8F46-FA5EFD080B21}|GenshinOptimizer.csproj|c:\\users\\kiyor\\downloads\\genshinoptimizer\\views\\detailpostavyview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{98CBEF80-689B-8D86-8F46-FA5EFD080B21}|GenshinOptimizer.csproj|solutionrelative:views\\detailpostavyview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Styles.xaml",
+              "DocumentMoniker": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\Themes\\Styles.xaml",
+              "RelativeDocumentMoniker": "Themes\\Styles.xaml",
+              "ToolTip": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\Themes\\Styles.xaml",
+              "RelativeToolTip": "Themes\\Styles.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-09T14:34:30.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Colors.xaml",
+              "DocumentMoniker": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\Themes\\Colors.xaml",
+              "RelativeDocumentMoniker": "Themes\\Colors.xaml",
+              "ToolTip": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\Themes\\Colors.xaml",
+              "RelativeToolTip": "Themes\\Colors.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-09T14:32:35.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DetailPostavyView.xaml",
+              "DocumentMoniker": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\Views\\DetailPostavyView.xaml",
+              "RelativeDocumentMoniker": "Views\\DetailPostavyView.xaml",
+              "ToolTip": "C:\\Users\\kiyor\\Downloads\\GenshinOptimizer\\Views\\DetailPostavyView.xaml",
+              "RelativeToolTip": "Views\\DetailPostavyView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-09T14:32:10.197Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

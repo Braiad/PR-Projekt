@@ -1,0 +1,33 @@
+<Application x:Class="GenshinOptimizer.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:GenshinOptimizer.Converters"
+             xmlns:views="clr-namespace:GenshinOptimizer.Views"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Colors.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters registered globally -->
+            <conv:ElementColorConverter             x:Key="ElColorConv"/>
+            <conv:ElementBgConverter                x:Key="ElBgConv"/>
+            <conv:StarColorConverter                x:Key="StarColorConv"/>
+            <conv:BoolToVisibilityConverter         x:Key="BoolVisConv"/>
+            <conv:InverseBoolToVisibilityConverter  x:Key="InverseBoolVis"/>
+            <conv:NullToVisibilityConverter         x:Key="NullVisConv"/>
+            <conv:InverseNullToVisibilityConverter  x:Key="InverseNullVis"/>
+            <conv:NullToBoolConverter               x:Key="NullToBool"/>
+            <conv:DmgBonusConverter                 x:Key="DmgBonusConv"/>
+            <conv:RecommendedColorConverter         x:Key="RecColorConv"/>
+            <conv:RecommendedBorderColorConverter   x:Key="RecBorderColor"/>
+            <conv:RecommendedLabelConverter         x:Key="RecLabel"/>
+            <conv:InitialsConverter                 x:Key="InitialsConverter"/>
+            <conv:NullToEditTitleConverter          x:Key="NullToEditTitle"/>
+            <views:BoolToColorConverter             x:Key="BoolToColor"/>
+            <BooleanToVisibilityConverter           x:Key="SysBoolVis"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

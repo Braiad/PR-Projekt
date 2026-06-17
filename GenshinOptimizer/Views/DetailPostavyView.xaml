@@ -1,0 +1,237 @@
+<UserControl x:Class="GenshinOptimizer.Views.DetailPostavyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgPrimary}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Back + Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="← Zpět"
+                        Style="{StaticResource BtnSecondary}"
+                        Command="{Binding GoBackCommand}"
+                        Margin="0,0,16,0"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="56" Height="56" CornerRadius="28"
+                            Background="{Binding Postava.Element, Converter={StaticResource ElBgConv}}"
+                            BorderBrush="{Binding Postava.Element, Converter={StaticResource ElColorConv}}"
+                            BorderThickness="2" Margin="0,0,14,0">
+                        <TextBlock FontSize="14" FontWeight="Medium"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="{Binding Postava.Element, Converter={StaticResource ElColorConv}}"
+                                   Text="{Binding Postava.Jmeno, Converter={StaticResource InitialsConverter}}"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Postava.Jmeno}"
+                                   Foreground="{StaticResource TextPrimary}"
+                                   FontSize="22" FontWeight="Medium"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <Border CornerRadius="4" Padding="8,3" Margin="0,0,8,0"
+                                    Background="{Binding Postava.Element, Converter={StaticResource ElBgConv}}"
+                                    BorderBrush="{Binding Postava.Element, Converter={StaticResource ElColorConv}}"
+                                    BorderThickness="1">
+                                <TextBlock Text="{Binding Postava.Element}" FontSize="11"
+                                           Foreground="{Binding Postava.Element, Converter={StaticResource ElColorConv}}"/>
+                            </Border>
+                            <TextBlock Text="{Binding Postava.Role}"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       FontSize="12" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="{Binding Postava.Region}"
+                                       Foreground="{StaticResource TextMuted}"
+                                       FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Action buttons -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Upravit"
+                            Style="{StaticResource BtnSecondary}"
+                            Command="{Binding StartEditCommand}"
+                            Margin="0,0,8,0"
+                            Visibility="{Binding IsEditing, Converter={StaticResource InverseBoolVis}}"/>
+                    <Button Content="✓ Uložit"
+                            Style="{StaticResource BtnPrimary}"
+                            Command="{Binding SaveEditCommand}"
+                            Margin="0,0,8,0"
+                            Visibility="{Binding IsEditing, Converter={StaticResource BoolVisConv}}"/>
+                    <Button Content="Zrušit"
+                            Style="{StaticResource BtnSecondary}"
+                            Command="{Binding CancelEditCommand}"
+                            Visibility="{Binding IsEditing, Converter={StaticResource BoolVisConv}}"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- EDIT FORM -->
+            <Border Grid.Row="1" Style="{StaticResource CardAccent}"
+                    Margin="0,0,0,16"
+                    Visibility="{Binding IsEditing, Converter={StaticResource BoolVisConv}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <Label Content="Jméno"/>
+                        <TextBox Text="{Binding EditJmeno, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <Label Content="Element"/>
+                        <ComboBox ItemsSource="{Binding Elementy}" SelectedItem="{Binding EditElement}" SelectionChanged="ComboBox_SelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Role"/>
+                        <TextBox Text="{Binding EditRole, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,8,12,0">
+                        <Label Content="Typ zbraně"/>
+                        <ComboBox ItemsSource="{Binding ZbranTypy}" SelectedItem="{Binding EditZbranTyp}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,8,12,0">
+                        <Label Content="Region"/>
+                        <ComboBox ItemsSource="{Binding Regiony}" SelectedItem="{Binding EditRegion}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- EQUIPMENT -->
+            <Grid Grid.Row="2" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="ZBRAŇ" Style="{StaticResource SectionHeader}"/>
+                        <Label Content="Vybrat zbraň"/>
+                        <ComboBox ItemsSource="{Binding DostupneZbrane}"
+                                  SelectedItem="{Binding VybranáZbran}"
+                                  DisplayMemberPath="Nazev"
+                                  Margin="0,0,0,10"/>
+
+                        <Border CornerRadius="6" Padding="12"
+                                Background="{StaticResource BgSurface}"
+                                Visibility="{Binding VybranáZbran, Converter={StaticResource NullVisConv}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VybranáZbran.Nazev}"
+                                           Foreground="{StaticResource TextPrimary}"
+                                           FontSize="14" FontWeight="Medium"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="{Binding VybranáZbran.Stars}"
+                                               Foreground="{Binding VybranáZbran.Vzacnost,
+                                               Converter={StaticResource StarColorConv}}"
+                                               FontSize="13" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding VybranáZbran.Typ}"
+                                               Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                                    <TextBlock Text="{Binding VybranáZbran.LvlZbrane, StringFormat=' · Lvl {0}'}"
+                                               Foreground="{StaticResource TextMuted}" FontSize="12"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="💾 Uložit vybavení"
+                                Style="{StaticResource BtnPrimary}"
+                                Command="{Binding SaveEquipmentCommand}"
+                                Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="ARTEFAKTOVÉ SETY" Style="{StaticResource SectionHeader}"/>
+                        <Label Content="Dostupné sety (pro referenci)"/>
+                        <ListBox ItemsSource="{Binding DostupneSety}" MaxHeight="220"
+                                 Background="Transparent" BorderThickness="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,6" CornerRadius="6" Padding="10,8"
+                                            Background="{StaticResource BgSurface}"
+                                            BorderBrush="{StaticResource BorderSubtle}"
+                                            BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Nazev}"
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       FontSize="12" FontWeight="Medium"
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Bonus4ks}"
+                                                       Foreground="{StaticResource TextSecondary}"
+                                                       FontSize="10" TextWrapping="Wrap"
+                                                       Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ABILITIES -->
+            <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="SCHOPNOSTI" Style="{StaticResource SectionHeader}"/>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding Postava.Schopnosti}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="280" Margin="0,0,12,0"
+                                            CornerRadius="8" Padding="12"
+                                            Background="{StaticResource BgSurface}"
+                                            BorderBrush="{StaticResource BorderSubtle}"
+                                            BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Typ}"
+                                                       Foreground="{StaticResource AccentGold}"
+                                                       FontSize="10" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{Binding Nazev}"
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       FontSize="13" FontWeight="Medium"
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Popis}"
+                                                       Foreground="{StaticResource TextSecondary}"
+                                                       FontSize="11" TextWrapping="Wrap"
+                                                       Margin="0,6,0,0" LineHeight="16"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Grid.Row="4" Text="{Binding StatusText}"
+                       Foreground="{StaticResource TextMuted}" FontSize="12"/>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

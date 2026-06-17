@@ -1,0 +1,56 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- === BACKGROUND LAYERS === -->
+    <SolidColorBrush x:Key="BgDeep"       Color="#0D0D14"/>
+    <SolidColorBrush x:Key="BgPrimary"    Color="#13131F"/>
+    <SolidColorBrush x:Key="BgCard"       Color="#1A1A2E"/>
+    <SolidColorBrush x:Key="BgSurface"    Color="#22223A"/>
+    <SolidColorBrush x:Key="BgHover"      Color="#2A2A45"/>
+    <SolidColorBrush x:Key="BgSelected"   Color="#2E2E50"/>
+
+    <!-- === ACCENT - Golden/Amber (Genshin UI) === -->
+    <SolidColorBrush x:Key="AccentGold"   Color="#C8A96E"/>
+    <SolidColorBrush x:Key="AccentGoldLight" Color="#E8C98E"/>
+    <SolidColorBrush x:Key="AccentGoldDark"  Color="#8A6A30"/>
+    <SolidColorBrush x:Key="AccentGoldBg"    Color="#1E1810"/>
+
+    <!-- === ELEMENT COLORS === -->
+    <SolidColorBrush x:Key="ElPyro"      Color="#FF6B35"/>
+    <SolidColorBrush x:Key="ElPyroBg"    Color="#2A1510"/>
+    <SolidColorBrush x:Key="ElHydro"     Color="#4FC3F7"/>
+    <SolidColorBrush x:Key="ElHydroBg"   Color="#0D1E2A"/>
+    <SolidColorBrush x:Key="ElElectro"   Color="#CE93D8"/>
+    <SolidColorBrush x:Key="ElElectroBg" Color="#1E1228"/>
+    <SolidColorBrush x:Key="ElCryo"      Color="#80DEEA"/>
+    <SolidColorBrush x:Key="ElCryoBg"    Color="#0D1E22"/>
+    <SolidColorBrush x:Key="ElAnemo"     Color="#80CBC4"/>
+    <SolidColorBrush x:Key="ElAnemoBg"   Color="#0D1E1C"/>
+    <SolidColorBrush x:Key="ElGeo"       Color="#FFD54F"/>
+    <SolidColorBrush x:Key="ElGeoBg"     Color="#1E1A0D"/>
+    <SolidColorBrush x:Key="ElDendro"    Color="#AED581"/>
+    <SolidColorBrush x:Key="ElDendroBg"  Color="#121A0D"/>
+
+    <!-- === TEXT === -->
+    <SolidColorBrush x:Key="TextPrimary"   Color="#BDA87E"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#A09878"/>
+    <SolidColorBrush x:Key="TextMuted"     Color="#6A6050"/>
+    <SolidColorBrush x:Key="TextAccent"    Color="#C8A96E"/>
+
+    <!-- === BORDER === -->
+    <SolidColorBrush x:Key="BorderSubtle"  Color="#2A2840"/>
+    <SolidColorBrush x:Key="BorderMid"     Color="#3A3858"/>
+    <SolidColorBrush x:Key="BorderAccent"  Color="#5A4A20"/>
+
+    <!-- === SEMANTIC === -->
+    <SolidColorBrush x:Key="Success"  Color="#81C784"/>
+    <SolidColorBrush x:Key="Warning"  Color="#FFD54F"/>
+    <SolidColorBrush x:Key="Danger"   Color="#E57373"/>
+    <SolidColorBrush x:Key="Info"     Color="#64B5F6"/>
+
+    <!-- Star colors by rarity -->
+    <SolidColorBrush x:Key="Star5"    Color="#C8A96E"/>
+    <SolidColorBrush x:Key="Star4"    Color="#A78BCA"/>
+    <SolidColorBrush x:Key="Star3"    Color="#6CA0D6"/>
+
+</ResourceDictionary>

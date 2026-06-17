@@ -1,0 +1,372 @@
+<UserControl x:Class="GenshinOptimizer.Views.KalkulackaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:GenshinOptimizer.Converters"
+             Background="{StaticResource BgPrimary}">
+    <UserControl.Resources>
+        <conv:ElementColorConverter     x:Key="ElColor"/>
+        <conv:ElementBgConverter        x:Key="ElBg"/>
+        <conv:StarColorConverter        x:Key="StarColor"/>
+        <conv:BoolToVisibilityConverter x:Key="BoolVis"/>
+        <conv:NullToVisibilityConverter x:Key="NullVis"/>
+        <conv:DmgBonusConverter         x:Key="DmgBonus"/>
+        <conv:RecommendedColorConverter x:Key="RecColor"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                <TextBlock Text="KALKULAČKA / OPTIMIZER" Style="{StaticResource SectionHeader}"/>
+                <TextBlock Text="Najdi optimální kombinaci zbraně a artefaktů pro svou postavu"
+                           Foreground="{StaticResource TextSecondary}" FontSize="13"/>
+            </StackPanel>
+
+            <!-- Input + Result row -->
+            <Grid Grid.Row="1" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="32"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="260"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ── INPUT PANEL ── -->
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VSTUPNÍ PARAMETRY" Style="{StaticResource SectionHeader}"/>
+
+                        <Label Content="Postava"/>
+                        <ComboBox ItemsSource="{Binding Postavy}"
+                                  SelectedItem="{Binding VybranáPostava}"
+                                  DisplayMemberPath="Jmeno"
+                                  Margin="0,0,0,14"/>
+
+                        <!-- Selected character info -->
+                        <Border CornerRadius="8" Padding="12"
+                                Margin="0,0,0,14"
+                                Background="{Binding VybranáPostava.Element, Converter={StaticResource ElBg}}"
+                                BorderBrush="{Binding VybranáPostava.Element, Converter={StaticResource ElColor}}"
+                                BorderThickness="1"
+                                Visibility="{Binding VybranáPostava, Converter={StaticResource NullVisConv}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VybranáPostava.Jmeno}"
+                                           Foreground="{StaticResource TextPrimary}"
+                                           FontSize="15" FontWeight="Medium"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="{Binding VybranáPostava.Element}"
+                                               Foreground="{Binding VybranáPostava.Element,
+                                               Converter={StaticResource ElColor}}"
+                                               FontSize="12" Margin="0,0,10,0"/>
+                                    <TextBlock Text="{Binding VybranáPostava.Role}"
+                                               Foreground="{StaticResource TextSecondary}"
+                                               FontSize="12" Margin="0,0,10,0"/>
+                                    <TextBlock Text="{Binding VybranáPostava.Region}"
+                                               Foreground="{StaticResource TextMuted}"
+                                               FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding VybranáPostava.ZbranTyp,
+                                           StringFormat='Typ zbraně: {0}'}"
+                                           Foreground="{StaticResource TextMuted}"
+                                           FontSize="11" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Label Content="Priorita optimalizace"/>
+                        <ListBox ItemsSource="{Binding Priority}"
+                                 SelectedItem="{Binding Priorita}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Margin="0,0,0,16">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="Margin" Value="0,0,0,4"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="bd"
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{StaticResource BorderSubtle}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="6"
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="bd" Property="Background"
+                                                                Value="{StaticResource AccentGoldBg}"/>
+                                                        <Setter TargetName="bd" Property="BorderBrush"
+                                                                Value="{StaticResource AccentGold}"/>
+                                                        <Setter Property="Foreground"
+                                                                Value="{StaticResource AccentGoldLight}"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="bd" Property="Background"
+                                                                Value="{StaticResource BgHover}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                        </ListBox>
+
+                        <Button Content="⚡ Spustit optimalizaci"
+                                Style="{StaticResource BtnPrimary}"
+                                Command="{Binding OptimalizujCommand}"
+                                IsEnabled="{Binding VybranáPostava, Converter={StaticResource NullToBool}}"
+                                Padding="16,12"/>
+
+                        <TextBlock Text="{Binding StatusText}"
+                                   Foreground="{StaticResource TextMuted}"
+                                   FontSize="11" Margin="0,8,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Arrow -->
+                <TextBlock Grid.Column="1"
+                           Text="→"
+                           FontSize="22"
+                           Foreground="{StaticResource AccentGold}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"/>
+
+                <!-- ── RESULT PANEL ── -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource CardAccent}"
+                        Margin="0,0,16,0"
+                        Visibility="{Binding Vysledek, Converter={StaticResource NullVisConv}}">
+                    <StackPanel>
+                        <TextBlock Text="DOPORUČENÉ VYBAVENÍ"
+                                   Style="{StaticResource SectionHeader}"/>
+
+                        <!-- Recommended weapon -->
+                        <Border CornerRadius="8" Padding="14"
+                                Background="{StaticResource BgSurface}"
+                                BorderBrush="{StaticResource BorderMid}"
+                                BorderThickness="1"
+                                Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8"
+                                        Background="{StaticResource AccentGoldBg}"
+                                        BorderBrush="{StaticResource AccentGold}"
+                                        BorderThickness="1" Margin="0,0,12,0">
+                                    <TextBlock Text="⚔" FontSize="16"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Doporučená zbraň"
+                                               Foreground="{StaticResource TextMuted}"
+                                               FontSize="10" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding Vysledek.DoporucenaZbran.Nazev}"
+                                               Foreground="{StaticResource TextPrimary}"
+                                               FontSize="14" FontWeight="Medium"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                        <TextBlock Text="{Binding Vysledek.DoporucenaZbran.Stars}"
+                                                   Foreground="{Binding Vysledek.DoporucenaZbran.Vzacnost,
+                                                   Converter={StaticResource StarColorConv}}"
+                                                   FontSize="11" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{Binding Vysledek.DoporucenaZbran.Typ}"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   FontSize="11"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Recommended set -->
+                        <Border CornerRadius="8" Padding="14"
+                                Background="{StaticResource BgSurface}"
+                                BorderBrush="{StaticResource BorderMid}"
+                                BorderThickness="1"
+                                Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Doporučený artefaktový set"
+                                           Foreground="{StaticResource TextMuted}"
+                                           FontSize="10" Margin="0,0,0,4"/>
+                                <TextBlock Text="{Binding Vysledek.DoporucenySety.Nazev}"
+                                           Foreground="{StaticResource AccentGoldLight}"
+                                           FontSize="14" FontWeight="Medium"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Vysledek.DoporucenySety.Bonus2ks,
+                                           StringFormat='2× {0}'}"
+                                           Foreground="{StaticResource TextSecondary}"
+                                           FontSize="11" TextWrapping="Wrap"
+                                           Margin="0,6,0,2"/>
+                                <TextBlock Text="{Binding Vysledek.DoporucenySety.Bonus4ks,
+                                           StringFormat='4× {0}'}"
+                                           Foreground="{StaticResource TextSecondary}"
+                                           FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Estimated stats -->
+                        <TextBlock Text="ODHADOVANÉ STATISTIKY"
+                                   Style="{StaticResource SectionHeader}"/>
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" CornerRadius="8" Padding="10,8"
+                                    Background="{StaticResource BgSurface}"
+                                    Margin="0,0,8,0">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Vysledek.OdhadovaneDmg,
+                                               StringFormat='{}{0:N0}'}"
+                                               Style="{StaticResource StatValue}"
+                                               FontSize="18" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Est. DMG" Style="{StaticResource StatLabel}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" CornerRadius="8" Padding="10,8"
+                                    Background="{StaticResource BgSurface}"
+                                    Margin="0,0,8,0">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Vysledek.VysledneER,
+                                               StringFormat='{}{0}%'}"
+                                               Style="{StaticResource StatValue}"
+                                               FontSize="18" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="ER" Style="{StaticResource StatLabel}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" CornerRadius="8" Padding="10,8"
+                                    Background="{StaticResource BgSurface}"
+                                    Margin="0,0,8,0">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Vysledek.VysledneCritRate,
+                                               StringFormat='{}{0}%'}"
+                                               Style="{StaticResource StatValue}"
+                                               FontSize="18" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="CRIT Rate" Style="{StaticResource StatLabel}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="3" CornerRadius="8" Padding="10,8"
+                                    Background="{StaticResource BgSurface}">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Vysledek.VysledneCritDmg,
+                                               StringFormat='{}{0}%'}"
+                                               Style="{StaticResource StatValue}"
+                                               FontSize="18" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="CRIT DMG" Style="{StaticResource StatLabel}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Explanation -->
+                        <Border CornerRadius="8" Padding="12"
+                                Background="{StaticResource BgSurface}"
+                                BorderBrush="{StaticResource BorderSubtle}"
+                                BorderThickness="1">
+                            <TextBlock Text="{Binding Vysledek.Vysvetleni}"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       FontSize="11" TextWrapping="Wrap"
+                                       LineHeight="18" FontFamily="Consolas"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Empty result placeholder -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource Card}"
+                        Margin="0,0,16,0"
+                        Visibility="{Binding Vysledek, Converter={StaticResource InverseNullVis}}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="0,40">
+                        <TextBlock Text="⚡" FontSize="48" HorizontalAlignment="Center"
+                                   Margin="0,0,0,16" Foreground="{StaticResource TextMuted}"/>
+                        <TextBlock Text="Vyberte postavu a prioritu"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   FontSize="14" HorizontalAlignment="Center"/>
+                        <TextBlock Text="poté klikněte Spustit optimalizaci"
+                                   Foreground="{StaticResource TextMuted}"
+                                   FontSize="12" HorizontalAlignment="Center"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ── COMPARISON PANEL ── -->
+                <Border Grid.Column="3"
+                        Style="{StaticResource Card}"
+                        Visibility="{Binding Vysledek, Converter={StaticResource NullVisConv}}">
+                    <StackPanel>
+                        <TextBlock Text="POROVNÁNÍ SETŮ"
+                                   Style="{StaticResource SectionHeader}"/>
+                        <ItemsControl ItemsSource="{Binding Vysledek.Porovnani}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,8" CornerRadius="8" Padding="12,10"
+                                            Background="{StaticResource BgSurface}"
+                                            BorderThickness="1"
+                                            BorderBrush="{Binding JeDoporuceny,
+                                            Converter={StaticResource RecBorderColor}}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{Binding SetNazev}"
+                                                           Foreground="{Binding JeDoporuceny,
+                                                           Converter={StaticResource RecColorConv}}"
+                                                           FontSize="11" FontWeight="Medium"
+                                                           TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding JeDoporuceny,
+                                                           Converter={StaticResource RecLabel}}"
+                                                           Foreground="{StaticResource AccentGold}"
+                                                           FontSize="9" Margin="0,2,0,0"
+                                                           Visibility="{Binding JeDoporuceny,
+                                                           Converter={StaticResource BoolVisConv}}"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding DmgBonus,
+                                                       Converter={StaticResource DmgBonusConv}}"
+                                                       Foreground="{Binding JeDoporuceny,
+                                                       Converter={StaticResource RecColorConv}}"
+                                                       FontSize="12" FontWeight="Medium"
+                                                       VerticalAlignment="Center"
+                                                       Margin="8,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Status -->
+            <TextBlock Grid.Row="2" Text="{Binding StatusText}"
+                       Foreground="{StaticResource TextMuted}"
+                       FontSize="12"/>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
